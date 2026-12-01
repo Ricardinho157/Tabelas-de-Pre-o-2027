@@ -141,7 +141,7 @@ function sv() { try { localStorage.setItem(K + V, JSON.stringify(S)); } catch (e
 function sbPush(lista) {
   if (!SB || !lista.length) return;
   var rows = lista.map(function (r) { var x = est(r); return { vendedor: V, cliente: r.c, uf: r.u, tabela: r.t, frete: r.f, enviado: !!x.env, data_envio: x.dt || null, obs: x.obs || "" }; });
-  SB.from(SB_TAB).upsert(rows, { onConflict: "vendedor,cliente,uf", ignoreDuplicates: false }).then(function (res) { if (res.error) { console.error("Supabase erro:", res.error); toast("⚠ Não sincronizou com o servidor — salvo só neste aparelho."); } else { console.log("Supabase ok:", rows.length, "linha(s)"); } });
+  SB.from(SB_TAB).upsert(rows, { onConflict: "vendedor,cliente,uf", ignoreDuplicates: false }).then(function (res) { if (res.error) { console.error("Supabase erro:", res.error); toast("⚠ Não sincronizou com o servidor — salvo só neste aparelho."); } else { console.log("Supabase ok:", rows.length, "linha(s)"); toast("✅ Enviado — atualização registrada no Pricing."); } });
 }
 function sbPull() {
   if (!SB || !V) return;
